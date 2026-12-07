@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xStocks by Payward — Saham Global On-Chain 24/7 + Bonus 20% xPoints!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9fc;
+      --pastel-pink: #ffd6e8;
+      --pastel-mint: #c9ffee;
+      --pastel-lavender: #e5deff;
+      --pastel-yellow: #fff3b8;
+      --pastel-blue: #d6f0ff;
+      --xstocks-mint: #3ef0b8;
+      --xstocks-mint-dark: #14b885;
+      --xstocks-dark: #101715;
+      --ink: #1e1b2e;
+      --ink-soft: #4e4966;
+      --border: #231f36;
+      --shadow-pop: 6px 6px 0px #231f36;
+      --shadow-pop-sm: 4px 4px 0px #231f36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* ================= PASTEL ANIME DOODLE BACKGROUND ================= */
+    .doodle-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 214, 232, 0.72) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(201, 255, 238, 0.78) 0%, transparent 36%),
+        radial-gradient(circle at 80% 70%, rgba(229, 222, 255, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 15% 82%, rgba(255, 243, 184, 0.7) 0%, transparent 36%),
+        var(--bg-cream);
+    }
+
+    .doodle-pattern-svg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.42;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='260' height='260' viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23231f36' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'%3E%3Cpath d='M36 32l5 12 12 5-12 5-5 12-5-12-12-5 12-5z' fill='%23fff3b8'/%3E%3Cpath d='M195 45c10-12 28-8 28 6 0 13-14 22-28 31-14-9-28-18-28-31 0-14 18-18 28-6z' fill='%23ffd6e8'/%3E%3Cpath d='M70 155c-8 0-15-6-15-13s7-13 15-13c3-8 12-13 21-10 8 2 14 9 14 17 8 2 13 9 11 16-2 7-9 11-17 11H70z' fill='%23d6f0ff'/%3E%3Cpath d='M188 185l14-26 14 26z' fill='%23c9ffee'/%3E%3Ccircle cx='130' cy='85' r='9' fill='%23e5deff'/%3E%3Cpath d='M122 85h16M130 77v16'/%3E%3Cpath d='M32 220c14-14 24 6 38-8s24 6 38-8'/%3E%3Cpath d='M175 115l8 4-4 8-8-4z' fill='%23fff3b8'/%3E%3Ccircle cx='230' cy='130' r='4'/%3E%3Ccircle cx='50' cy='95' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .floating-doodle {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      animation: floaty 7s ease-in-out infinite;
+    }
+    .floating-doodle.d1 { top: 14%; left: 3%; animation-delay: 0s; }
+    .floating-doodle.d2 { top: 24%; right: 4%; animation-delay: 1.5s; }
+    .floating-doodle.d3 { bottom: 18%; left: 5%; animation-delay: 2.8s; }
+    .floating-doodle.d4 { bottom: 12%; right: 6%; animation-delay: 4s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    @keyframes pulsePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-pop-sm);
+    }
+
+    .brand-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pastel-yellow);
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--border);
+      box-shadow: 2px 2px 0 var(--border);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .author-pill:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--xstocks-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .logo-badge:hover {
+      transform: scale(1.03);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 10px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover {
+      background: var(--pastel-mint);
+    }
+
+    .btn-pop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--xstocks-mint);
+      border: 3px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      box-shadow: var(--shadow-pop-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-pop:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--border);
+      background: #5ef7c7;
+    }
+    .btn-pop:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+    .btn-pink {
+      background: var(--pastel-pink);
+    }
+    .btn-pink:hover {
+      background: #ffc2dd;
+    }
+    .btn-yellow {
+      background: var(--pastel-yellow);
+    }
+
+    /* ================= LAYOUT & SECTIONS ================= */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .sticker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pastel-yellow);
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 3px 3px 0 var(--border);
+      margin-bottom: 16px;
+      transform: rotate(-1.2deg);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding-top: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+    .highlight-mint {
+      background: linear-gradient(180deg, transparent 55%, var(--xstocks-mint) 55%);
+      padding: 0 4px;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 590px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .trust-pill {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    /* Interactive Anime Mascot Card */
+    .mascot-card {
+      background: linear-gradient(145deg, #ffffff, #f3ecff);
+      border: 3px solid var(--border);
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: var(--shadow-pop);
+      position: relative;
+      text-align: center;
+    }
+    .speech-bubble {
+      background: var(--pastel-yellow);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      position: relative;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0 var(--border);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .speech-bubble:hover {
+      transform: scale(1.02);
+    }
+    .mascot-svg-wrap {
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mascot-svg-wrap:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .market-mode-box {
+      margin-top: 14px;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+    }
+    .mode-toggle-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: #f6f4ff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--xstocks-mint);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+    .mode-status-text {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* ================= MARQUEE TICKER ================= */
+    .ticker-wrap {
+      background: var(--xstocks-dark);
+      color: #fff;
+      border-top: 3px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      padding: 12px 0;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 34px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .ticker-item span {
+      color: var(--xstocks-mint);
+      font-family: 'Fredoka', sans-serif;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= STATS BENTO ================= */
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-pop);
+      transition: transform 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-card.mint { background: var(--pastel-mint); }
+    .stat-card.pink { background: var(--pastel-pink); }
+    .stat-card.lav { background: var(--pastel-lavender); }
+    .stat-card.yel { background: var(--pastel-yellow); }
+
+    .stat-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.15rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    /* ================= WHY XSTOCKS WINS (INTERACTIVE TABS) ================= */
+    .advantages-shell {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow-pop);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2.5px solid var(--border);
+      background: #f9f7ff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--xstocks-mint);
+      box-shadow: 3px 3px 0 var(--border);
+      transform: translate(-1px, -1px);
+    }
+
+    .tab-panel {
+      display: none;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .tab-panel.active {
+      display: grid;
+      animation: fadeUp 0.28s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .perk-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .perk-list li {
+      background: var(--bg-cream);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .visual-callout {
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-blue));
+      box-shadow: var(--shadow-pop-sm);
+    }
+
+    /* ================= INTERACTIVE ASSET EXPLORER ================= */
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .filter-pill.active {
+      background: var(--pastel-pink);
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .asset-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-pop-sm);
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .asset-card:hover {
+      transform: translateY(-4px) rotate(-0.8deg);
+      background: var(--pastel-yellow);
+    }
+    .asset-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .asset-ticker {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      background: var(--xstocks-dark);
+      color: var(--xstocks-mint);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+    .asset-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--pastel-lavender);
+      border: 1.5px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .asset-name {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .asset-meta {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* ================= COMPARISON CARDS ================= */
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-pop);
+      padding: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    th, td {
+      padding: 14px 14px;
+      text-align: left;
+      border-bottom: 2px dashed #e2dced;
+      font-size: 0.92rem;
+    }
+    th {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      background: var(--pastel-lavender);
+    }
+    th.col-xstocks, td.col-xstocks {
+      background: rgba(62, 240, 184, 0.22);
+      font-weight: 700;
+    }
+    th.col-xstocks {
+      background: var(--xstocks-mint);
+    }
+
+    /* ================= INTERACTIVE XPOINTS CALCULATOR ================= */
+    .xpoints-box {
+      background: linear-gradient(135deg, #fff5fa, #ecfff8);
+      border: 3px solid var(--border);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow-pop);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .slider-group {
+      margin-bottom: 18px;
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--xstocks-mint-dark);
+      cursor: pointer;
+      height: 8px;
+    }
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tier-opt {
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .tier-opt.active {
+      background: var(--pastel-yellow);
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    .boost-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .boost-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .boost-chip.locked {
+      background: var(--xstocks-mint);
+    }
+
+    .sim-result-card {
+      background: var(--xstocks-dark);
+      color: #fff;
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-pop-sm);
+    }
+    .sim-points {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.6rem;
+      color: var(--xstocks-mint);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+    .role-badge {
+      display: inline-block;
+      background: var(--pastel-pink);
+      color: var(--ink);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    .progress-rail {
+      height: 14px;
+      background: #273430;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #486058;
+      margin: 12px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--xstocks-mint), #ffd6e8);
+      width: 45%;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= FINAL MARKETING CTA ================= */
+    .final-cta-card {
+      background: linear-gradient(135deg, #ffd6e8 0%, #fff3b8 48%, #c9ffee 100%);
+      border: 3.5px solid var(--border);
+      border-radius: 34px;
+      padding: 40px 28px;
+      box-shadow: 8px 8px 0 var(--border);
+      text-align: center;
+      position: relative;
+    }
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0;
+      text-align: left;
+    }
+    .step-mini {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    .step-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--xstocks-dark);
+      color: var(--xstocks-mint);
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .ref-link-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    .ref-code {
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .cta-giant {
+      font-size: 1.18rem;
+      padding: 15px 32px;
+      animation: pulsePop 2.4s infinite;
+    }
+
+    /* ================= FAQ & FOOTER ================= */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    footer {
+      background: var(--xstocks-dark);
+      color: #d1d5db;
+      padding: 34px 18px;
+      border-top: 4px solid var(--border);
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .click-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: popAway 0.7s ease-out forwards;
+    }
+    @keyframes popAway {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -110%) scale(1.4) rotate(25deg); }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid, .tab-panel.active, .xpoints-box {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid, .assets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 560px) {
+      .stats-grid, .assets-grid {
+        grid-template-columns: 1fr;
+      }
+      .tier-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Doodle Anime Pastel -->
+  <div class="doodle-bg-layer"></div>
+  <div class="doodle-pattern-svg"></div>
+
+  <!-- Floating Kawaii Doodles -->
+  <svg class="floating-doodle d1" width="76" height="76" viewBox="0 0 80 80" fill="none">
+    <path d="M40 8L47 30L69 37L47 44L40 66L33 44L11 37L33 30L40 8Z" fill="#FFF3B8" stroke="#231f36" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="36" cy="36" r="2.3" fill="#231f36"/>
+    <circle cx="44" cy="36" r="2.3" fill="#231f36"/>
+    <path d="M37 41C38.5 43 41.5 43 43 41" stroke="#231f36" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="floating-doodle d2" width="84" height="84" viewBox="0 0 90 90" fill="none">
+    <rect x="20" y="22" width="50" height="44" rx="14" fill="#FFD6E8" stroke="#231f36" stroke-width="3"/>
+    <path d="M30 52L42 38L52 46L62 32" stroke="#231f36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="62" cy="32" r="4" fill="#3EF0B8" stroke="#231f36" stroke-width="2.5"/>
+  </svg>
+
+  <svg class="floating-doodle d3" width="74" height="74" viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="28" fill="#C9FFEE" stroke="#231f36" stroke-width="3"/>
+    <text x="40" y="48" text-anchor="middle" font-family="Fredoka" font-size="24" font-weight="700" fill="#231f36">1:1</text>
+  </svg>
+
+  <svg class="floating-doodle d4" width="82" height="82" viewBox="0 0 80 80" fill="none">
+    <path d="M44 12C58 20 62 38 50 54L36 62L24 50L32 36C36 22 44 12 44 12Z" fill="#E5DEFF" stroke="#231f36" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="44" cy="34" r="5" fill="#3EF0B8" stroke="#231f36" stroke-width="2.5"/>
+  </svg>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="nav-shell">
+      <div class="brand-cluster">
+        <a href="#top" class="author-pill" aria-label="0xfahmi">0xfahmi</a>
+        <a href="#top" class="logo-badge" aria-label="xStocks by Payward">
+          <svg width="176" height="38" viewBox="0 0 280 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="xMintGrad" x1="0" y1="0" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60FAD0"/>
+                <stop offset="100%" stop-color="#22D9A2"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 6H23L31 16L39 6H56V19L45 30L56 41V54H39L31 44L23 54H6V41L17 30L6 19V6Z" fill="url(#xMintGrad)"/>
+            <text x="72" y="34" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.03em">xStocks</text>
+            <text x="150" y="52" fill="#D1D5DB" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.16em">by PAYWARD</text>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#aset">Aset Populer</a></li>
+        <li><a href="#perbandingan">Vs Kompetitor</a></li>
+        <li><a href="#xpoints-calc">Simulasi xPoints</a></li>
+      </ul>
+
+      <a href="https://defi.xstocks.fi/points?ref=EFKY0F0O" target="_blank" rel="noopener noreferrer" class="btn-pop">
+        ⚡ Bonus +20%
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main id="top" class="container">
+    <section class="hero-grid">
+      <div>
+        <div class="sticker-tag">✨ RWA Era Baru • Didukung Payward (Induk Kraken)</div>
+        <h1 class="hero-title">
+          Saham Wall Street & IPO Raksasa, Kini <span class="highlight-mint">On-Chain 24/7</span> di DeFi!
+        </h1>
+        <p class="hero-desc">
+          Kenapa tunggu jam buka bursa kalau kamu bisa pegang <strong>Nvidia (<code>NVDAx</code>), Tesla (<code>TSLAx</code>), Anthropic (<code>ANTx</code>), hingga S&amp;P 500 (<code>SPYx</code>)</strong> yang didukung aset asli <strong>1:1 di kustodian teregulasi</strong>, bisa dipakai jadi agunan DeFi, dan langsung panen <strong>xPoints</strong>?
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="https://defi.xstocks.fi/points?ref=EFKY0F0O" target="_blank" rel="noopener noreferrer" class="btn-pop">
+            🚀 Gabung xPoints (+20% Bonus)
+          </a>
+          <a href="#keunggulan" class="btn-pop btn-pink">
+            🔍 Lihat Kenapa xStocks Unggul
+          </a>
+        </div>
+
+        <div class="hero-trust-pills">
+          <span class="trust-pill">🛡️ Secured Creditor Protection</span>
+          <span class="trust-pill">🌐 12–15 Blockchain</span>
+          <span class="trust-pill">🏛️ Partner LSE &amp; Nasdaq</span>
+          <span class="trust-pill">💎 $1,014B+ AUM Resmi</span>
+        </div>
+      </div>
+
+      <!-- Interactive Anime Mascot & Mode Toggle -->
+      <div class="mascot-card">
+        <div class="speech-bubble" id="mascotSpeech" onclick="cycleMascotLine()">
+          💬 “Wall Street lagi tidur? xStocks tetap jalan 24/7 di Solana &amp; EVM! Klik aku buat fakta seru!”
+        </div>
+
+        <div class="mascot-svg-wrap" onclick="cycleMascotLine()" title="Klik maskot xStocks-chan!">
+          <svg width="210" height="190" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="105" r="82" fill="#C9FFEE" stroke="#231f36" stroke-width="3" stroke-dasharray="8 6"/>
+            <path d="M56 96C52 54 78 30 110 30C142 30 168 54 164 96L170 138C152 146 135 142 135 142H85C85 142 68 146 50 138L56 96Z" fill="#2B2440" stroke="#231f36" stroke-width="3"/>
+            <path d="M68 146C68 128 86 122 110 122C134 122 152 128 152 146L158 178H62L68 146Z" fill="#3EF0B8" stroke="#231f36" stroke-width="3"/>
+            <path d="M101 142H107L110 146L113 142H119V147L115 151L119 155V160H113L110 156L107 160H101V155L105 151L101 147V142Z" fill="#101715"/>
+            <ellipse cx="110" cy="92" rx="40" ry="36" fill="#FFE8DC" stroke="#231f36" stroke-width="3"/>
+            <ellipse cx="93" cy="92" rx="6.5" ry="8" fill="#231f36"/>
+            <circle cx="91" cy="89" r="2.3" fill="#FFFFFF"/>
+            <circle cx="95" cy="95" r="1.2" fill="#3EF0B8"/>
+            <ellipse cx="127" cy="92" rx="6.5" ry="8" fill="#231f36"/>
+            <circle cx="125" cy="89" r="2.3" fill="#FFFFFF"/>
+            <circle cx="129" cy="95" r="1.2" fill="#3EF0B8"/>
+            <ellipse cx="81" cy="100" rx="6" ry="3.2" fill="#FF9EC4" opacity="0.7"/>
+            <ellipse cx="139" cy="100" rx="6" ry="3.2" fill="#FF9EC4" opacity="0.7"/>
+            <path d="M103 102C105 106 108 106 110 103C112 106 115 106 117 102" stroke="#231f36" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M70 72C82 54 102 52 110 66C120 52 140 54 150 72C138 66 125 69 116 76C110 67 100 68 92 77C84 68 75 68 70 72Z" fill="#2B2440" stroke="#231f36" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="132" y="60" width="16" height="7" rx="3.5" transform="rotate(18 132 60)" fill="#FFD6E8" stroke="#231f36" stroke-width="2"/>
+            <circle cx="164" cy="134" r="14" fill="#FFF3B8" stroke="#231f36" stroke-width="3"/>
+            <text x="164" y="139" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#231f36">20%</text>
+          </svg>
+        </div>
+
+        <div class="market-mode-box">
+          <div class="mode-toggle-btns">
+            <button class="mode-btn active" id="btnModeXstocks" onclick="setMarketMode('xstocks')">⚡ Mode xStocks 24/7</button>
+            <button class="mode-btn" id="btnModeTradfi" onclick="setMarketMode('tradfi')">🏦 Mode Broker TradFi</button>
+          </div>
+          <div class="mode-status-text" id="modeStatusText">
+            ✅ <strong>Aktif Terus!</strong> 69% volume DEX saham tertokenisasi terjadi di luar jam bursa AS &amp; 20% saat akhir pekan. Bisa swap di Jupiter/Raydium atau jadi agunan Kamino kapan saja!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TICKER MARQUEE -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><span>NVDAx</span> $120.4M–$132.1M Cap</div>
+      <div class="ticker-item"><span>TSLAx</span> Top Tokenized Stock</div>
+      <div class="ticker-item"><span>ANTx</span> Anthropic IPO On-Chain</div>
+      <div class="ticker-item"><span>SPCXx</span> SpaceX On-Chain</div>
+      <div class="ticker-item"><span>SPYx</span> $78.8M S&amp;P 500 ETF</div>
+      <div class="ticker-item"><span>QQQx</span> $78.0M Nasdaq 100</div>
+      <div class="ticker-item"><span>CRCLx</span> $92.6M–$103.8M Circle</div>
+      <div class="ticker-item"><span>+20% xPoints</span> Link: ref=EFKY0F0O</div>
+      <div class="ticker-item"><span>NVDAx</span> $120.4M–$132.1M Cap</div>
+      <div class="ticker-item"><span>TSLAx</span> Top Tokenized Stock</div>
+      <div class="ticker-item"><span>ANTx</span> Anthropic IPO On-Chain</div>
+      <div class="ticker-item"><span>SPCXx</span> SpaceX On-Chain</div>
+      <div class="ticker-item"><span>SPYx</span> $78.8M S&amp;P 500 ETF</div>
+      <div class="ticker-item"><span>QQQx</span> $78.0M Nasdaq 100</div>
+      <div class="ticker-item"><span>CRCLx</span> $92.6M–$103.8M Circle</div>
+      <div class="ticker-item"><span>+20% xPoints</span> Link: ref=EFKY0F0O</div>
+    </div>
+  </div>
+
+  <!-- STATS BENTO -->
+  <section class="container">
+    <div class="section-head">
+      <div class="sticker-tag">📊 Angka Nyata, Bukan Gimik</div>
+      <h2>Kenapa Narasi Saham Tertokenisasi Sedang Meledak?</h2>
+      <p>Pasar <em>tokenized stocks</em> global melesat ke kisaran $4–$5 miliar di akhir 2026, dan xStocks berdiri sebagai motor penggerak utamanya di DeFi maupun TradFi.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card mint">
+        <div class="stat-num">$1,014B+</div>
+        <div class="stat-label">AUM Resmi &amp; $1,2B Tracked</div>
+        <div class="stat-sub">Menembus $1,014 miliar di dasbor resmi (Okt 2026) dan $1,1–$1,2 miliar di Token Terminal.</div>
+      </div>
+      <div class="stat-card pink">
+        <div class="stat-num">$47B+</div>
+        <div class="stat-label">Volume Transaksi Kumulatif</div>
+        <div class="stat-sub">Pemimpin volume lintas rantai versi CoinGecko Research (Des 2026), ditopang $24,3B transfer 30 hari.</div>
+      </div>
+      <div class="stat-card lav">
+        <div class="stat-num">81%</div>
+        <div class="stat-label">Beredar Aktif di Luar CEX</div>
+        <div class="stat-sub">Data Bitquery: $588M dari $722M xStocks aktif di dompet non-bursa &amp; DeFi—bukan diam di dompet exchange!</div>
+      </div>
+      <div class="stat-card yel">
+        <div class="stat-num">1.500+</div>
+        <div class="stat-label">Aset Lintas 12–15 Chain</div>
+        <div class="stat-sub">Dari saham AS, ETF unggulan, IPO panas, hingga 200+ saham perusahaan UK &amp; Uni Eropa.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ADVANTAGES TABS -->
+  <section id="keunggulan" class="container">
+    <div class="section-head">
+      <div class="sticker-tag">🔥 Senjata Rahasia xStocks</div>
+      <h2>4 Alasan xStocks Mengubah Peta Blockchain &amp; TradFi</h2>
+      <p>Klik tab di bawah ini untuk melihat bagaimana xStocks menyatukan keamanan institusi dengan kebebasan DeFi.</p>
+    </div>
+
+    <div class="advantages-shell">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="openTab('tab1', this)">🛡️ 1:1 Backed &amp; Secured Creditor</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">🧬 DeFi Superpower (LP &amp; Kolateral)</button>
+        <button class="tab-btn" onclick="openTab('tab3', this)">🚀 Pembawa IPO Panas ke On-Chain</button>
+        <button class="tab-btn" onclick="openTab('tab4', this)">🏛️ Jembatan Payward × LSE × Nasdaq</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div id="tab1" class="tab-panel active">
+        <div>
+          <h3>Bukan Token Abal-Abal: Setiap 1 Token Dijamin 1 Saham Asli!</h3>
+          <ul class="perk-list">
+            <li>✅ <strong>Kustodian Teregulasi:</strong> Saham asli disimpan di Alpaca Securities LLC (FINRA/SIPC), InCore Bank AG, dan Maerki Baumann &amp; Co. AG.</li>
+            <li>✅ <strong>Status Kreditur Terjamin (Secured Creditor):</strong> Pemegang xStocks punya hak klaim prioritas atas agunan, unggul dibanding penerbit yang hanya memberi status kreditur tanpa jaminan.</li>
+            <li>✅ <strong>Transparansi Berkelanjutan:</strong> Dilengkapi Proof of Reserves publik via Chainlink &amp; audit asurans kuartalan berstandar ISAE 3000.</li>
+            <li>✅ <strong>Auto-Reinvest Dividen:</strong> Dividen otomatis diinvestasikan ulang menambah unit saldo melalui mekanisme rebasing / multiplier!</li>
+          </ul>
+        </div>
+        <div class="visual-callout">
+          <div style="font-family: Fredoka; font-size: 1.35rem; margin-bottom: 10px;">🔎 Contoh Nyata Proof of Reserves</div>
+          <p style="font-size: 0.94rem; font-weight: 600;">Pada catatan PoR Alphabet (<code>GOOGLx</code>) per 10 Sep 2026:</p>
+          <div style="background:#fff; border:2px solid #231f36; border-radius:16px; padding:14px; margin-top:12px;">
+            <div>📦 Saham Asli di Alpaca: <strong>105.660 saham</strong></div>
+            <div>🪙 Token GOOGLx Beredar: <strong>105.241,12 token</strong></div>
+            <div style="color:#14b885; font-weight:800; margin-top:6px;">✨ Rasio Kolateralisasi: ~100,4%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="tab2" class="tab-panel">
+        <div>
+          <h3>Saham Kamu Nggak Cuma Tidur—Bisa Kerja di DeFi!</h3>
+          <ul class="perk-list">
+            <li>⚡ <strong>Likuiditas Nyata di Ekosistem Solana &amp; EVM:</strong> Bisa langsung di-swap di Jupiter &amp; Raydium (volume Raydium menembus $1,8 Miliar pada Sep 2026), Orca, Meteora, hingga Fluxion.</li>
+            <li>🏦 <strong>Jadi Agunan Pinjaman:</strong> Pakai portofolio sahammu sebagai jaminan di Kamino ($20,7M+ kolateral tercatat) atau Jupiter Lend tanpa menjual posisi saham!</li>
+            <li>🌉 <strong>Lintas Rantai Mulus via Chainlink CCIP:</strong> Hadir di Solana, Ethereum, BNB Chain, Mantle, Ink, X Layer, TON, Arbitrum, hingga HyperEVM.</li>
+            <li>📱 <strong>Akses Ritel Mudah:</strong> Rata-rata saldo holder <code>NVDAx</code> hanya ~$519—artinya investor kecil pun bebas beli saham pecahan!</li>
+          </ul>
+        </div>
+        <div class="visual-callout" style="background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-yellow));">
+          <div style="font-family: Fredoka; font-size: 1.35rem; margin-bottom: 10px;">🧩 Efek Komposabilitas Hari Pertama</div>
+          <p style="font-size: 0.93rem; font-weight: 600;">Model xStocks memecahkan dilema kripto vs regulasi: <em>KYC ketat di gerbang pencetakan, bebas likuiditas di lapisan DeFi.</em></p>
+          <div style="background:#fff; border:2px solid #231f36; border-radius:16px; padding:14px; margin-top:12px; font-weight:700;">
+            <div>1. Pegang <code>NVDAx</code> / <code>SPYx</code> di dompet sendiri</div>
+            <div>2. Setor ke Pool LP / Lending</div>
+            <div>3. Raih Yield DeFi + Panen <strong>xPoints</strong>!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tab3" class="tab-panel">
+        <div>
+          <h3>Akses IPO Kelas Dunia Langsung ke Dompet Web3</h3>
+          <ul class="perk-list">
+            <li>🦄 <strong>4 IPO Besar dalam &lt;6 Bulan:</strong> xStocks membawa SpaceX (<code>SPCXx</code>), Bending Spoons (<code>BSPx</code>), Jersey Mike’s (<code>JMKEx</code>), hingga Anthropic (<code>ANTx</code>) ke blockchain!</li>
+            <li>🔥 <strong>Hype Luar Biasa di Anthropic IPO:</strong> Kampanye IPO Access <code>ANTx</code> di Binance Wallet langsung menyentuh batas <strong>500 juta USDC</strong> hanya dalam hitungan jam.</li>
+            <li>⚖️ <strong>Disiplin 1:1 Terbukti:</strong> Ketika alokasi saham IPO asli yang didapat terbatas (~2.957 saham), xStocks mengembalikan dana berlebih dan hanya mencetak token sesuai saham riil di kustodian!</li>
+          </ul>
+        </div>
+        <div class="visual-callout" style="background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-mint));">
+          <div style="font-family: Fredoka; font-size: 1.35rem; margin-bottom: 10px;">⏳ Kecepatan Eksekusi On-Chain</div>
+          <p style="font-size: 0.93rem; font-weight: 600;">Token saham IPO langsung hadir di DEX seperti Fluxion (Mantle) dengan eksekusi Atomic RFQ untuk menjaga harga tetap akurat dan minim slippage.</p>
+          <div style="background:#fff; border:2px solid #231f36; border-radius:16px; padding:12px; margin-top:12px; font-weight:800;">
+            💡 Investor global non-AS bisa ikut merasakan euforia IPO Nasdaq &amp; NYSE tanpa ribet buka akun sekuritas Wall Street.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div id="tab4" class="tab-panel">
+        <div>
+          <h3>Didukung Konsolidasi Raksasa Payward (Kraken) × Bursa Tradisional</h3>
+          <ul class="perk-list">
+            <li>🤝 <strong>Akuisisi oleh Payward (Induk Kraken):</strong> Masuk dalam ekosistem 6,6 juta akun terdanai dengan aset $40 miliar, menyatu dengan infrastruktur pembayaran Reap &amp; bank berlisensi ECB Saldo Bank.</li>
+            <li>🇬🇧 <strong>Kemitraan London Stock Exchange Group (LSEG):</strong> Peluncuran 200+ saham UK/EU pada Nov 2026 dan rencana listing penuh xStocks di <strong>LSE 24</strong> pada 2027 (tunduk persetujuan regulator).</li>
+            <li>🇺🇸 <strong>Gerbang Nasdaq × Kraken:</strong> Kolaborasi membangun <em>gateway</em> penghubung pasar modal tertokenisasi dengan infrastruktur terdesentralisasi di tengah terbukanya pengecualian 5 tahun SEC.</li>
+          </ul>
+        </div>
+        <div class="visual-callout" style="background: linear-gradient(135deg, var(--pastel-yellow), var(--pastel-pink));">
+          <div style="font-family: Fredoka; font-size: 1.35rem; margin-bottom: 10px;">🌍 Dari Kripto ke Pasar Modal Global</div>
+          <p style="font-size: 0.93rem; font-weight: 600;">xStocks bukan proyek jangka pendek—ini adalah lapisan pasar modal dari visi keuangan <em>full-stack</em> Payward menuju IPO 2027.</p>
+          <div style="background:#fff; border:2px solid #231f36; border-radius:16px; padding:12px; margin-top:12px; font-weight:800;">
+            ✅ Prospektus terdaftar FMA Liechtenstein (berlaku s.d. Mei 2027) &amp; persetujuan JFSC Jersey.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ASSET EXPLORER -->
+  <section id="aset" class="container">
+    <div class="section-head">
+      <div class="sticker-tag">🛍️ Etalase Saham On-Chain</div>
+      <h2>Jelajahi Aset xStocks Paling Diburu</h2>
+      <p>Pilih kategori untuk melihat aset unggulan xStocks beserta data kapitalisasinya di akhir 2026.</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-pill active" onclick="filterAssets('all', this)">✨ Semua Aset</button>
+      <button class="filter-pill" onclick="filterAssets('tech', this)">🤖 Tech &amp; AI</button>
+      <button class="filter-pill" onclick="filterAssets('etf', this)">📈 ETF &amp; Komoditas</button>
+      <button class="filter-pill" onclick="filterAssets('ipo', this)">🦄 IPO &amp; Crypto Proxy</button>
+    </div>
+
+    <div class="assets-grid" id="assetsGrid">
+      <div class="asset-card" data-cat="tech">
+        <div class="asset-top">
+          <span class="asset-ticker">NVDAx</span>
+          <span class="asset-badge">AI Chip King</span>
+        </div>
+        <div class="asset-name">NVIDIA Corporation</div>
+        <div class="asset-meta">Cap: $120,4M – $132,1M<br/>Rata-rata saldo ritel ~$519</div>
+      </div>
+
+      <div class="asset-card" data-cat="tech">
+        <div class="asset-top">
+          <span class="asset-ticker">TSLAx</span>
+          <span class="asset-badge">EV &amp; Robotics</span>
+        </div>
+        <div class="asset-name">Tesla, Inc.</div>
+        <div class="asset-meta">Cap: $46,57M – $70,9M<br/>Salah satu ticker paling likuid</div>
+      </div>
+
+      <div class="asset-card" data-cat="ipo">
+        <div class="asset-top">
+          <span class="asset-ticker">ANTx</span>
+          <span class="asset-badge">Hot IPO Nov '26</span>
+        </div>
+        <div class="asset-name">Anthropic, PBC</div>
+        <div class="asset-meta">Mengikuti saham ANT Nasdaq<br/>Kampanye Binance tembus 500M USDC</div>
+      </div>
+
+      <div class="asset-card" data-cat="ipo">
+        <div class="asset-top">
+          <span class="asset-ticker">SPCXx</span>
+          <span class="asset-badge">Space IPO</span>
+        </div>
+        <div class="asset-name">Space Exploration Tech</div>
+        <div class="asset-meta">Cap: ~$76,4M (Castle Labs)<br/>Audit ISAE 3000 &amp; Alpaca Custody</div>
+      </div>
+
+      <div class="asset-card" data-cat="etf">
+        <div class="asset-top">
+          <span class="asset-ticker">SPYx</span>
+          <span class="asset-badge">Index ETF</span>
+        </div>
+        <div class="asset-name">SPDR S&amp;P 500 ETF</div>
+        <div class="asset-meta">Cap: $78,8M (Token Terminal)<br/>Auto-reinvest dividen on-chain</div>
+      </div>
+
+      <div class="asset-card" data-cat="etf">
+        <div class="asset-top">
+          <span class="asset-ticker">QQQx</span>
+          <span class="asset-badge">Nasdaq 100</span>
+        </div>
+        <div class="asset-name">Invesco QQQ Trust</div>
+        <div class="asset-meta">Cap: $78,0M (Token Terminal)<br/>Favorit LP pair QQQx–USDC</div>
+      </div>
+
+      <div class="asset-card" data-cat="ipo">
+        <div class="asset-top">
+          <span class="asset-ticker">CRCLx</span>
+          <span class="asset-badge">Stablecoin Giant</span>
+        </div>
+        <div class="asset-name">Circle Internet Group</div>
+        <div class="asset-meta">Cap: $92,6M – $103,8M<br/>Masuk Top 3 kapitalisasi xStocks</div>
+      </div>
+
+      <div class="asset-card" data-cat="etf">
+        <div class="asset-top">
+          <span class="asset-ticker">GLDx</span>
+          <span class="asset-badge">Komoditas Emas</span>
+        </div>
+        <div class="asset-name">Tokenized Gold ETF</div>
+        <div class="asset-meta">Cap: $9,8M (+ SLVx $1,8M)<br/>Diversifikasi lintas aset on-chain</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section id="perbandingan" class="container">
+    <div class="section-head">
+      <div class="sticker-tag">⚔️ Adu Fitur Objektif</div>
+      <h2>xStocks vs Kompetitor Tokenized Stocks Lainnya</h2>
+      <p>Berdasarkan riset CoinGecko &amp; Bitquery (Nov–Des 2026), lihat posisi unggul xStocks dalam jangkauan chain, proteksi investor, dan likuiditas DeFi nyata.</p>
+    </div>
+
+    <div class="compare-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek Penting</th>
+            <th class="col-xstocks">✨ xStocks (Backed / Payward)</th>
+            <th>Ondo Finance</th>
+            <th>Binance bStocks</th>
+            <th>Reality Finance (Bitget)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jangkauan Blockchain</strong></td>
+            <td class="col-xstocks">12–15 Chain (Solana, ETH, BNB, Mantle, Ink, TON, X Layer, dll.)</td>
+            <td>5 Chain (ETH, BNB, Solana, HyperEVM, Robinhood)</td>
+            <td>Eksklusif BNB Chain saja</td>
+            <td>Arbitrum &amp; Morph (fokus CEX Bitget)</td>
+          </tr>
+          <tr>
+            <td><strong>Status Kreditur Kepailitan</strong></td>
+            <td class="col-xstocks">🛡️ Secured Creditor (Prioritas atas agunan)</td>
+            <td>Secured Creditor</td>
+            <td>Tidak dirinci (regulasi ADGM FSRA)</td>
+            <td>⚠️ Unsecured Creditor (Tanpa jaminan)</td>
+          </tr>
+          <tr>
+            <td><strong>Pasokan Aktif di Luar CEX</strong></td>
+            <td class="col-xstocks">🔥 81% ($588M di luar dompet bursa)</td>
+            <td>91% ($834M di luar dompet bursa)</td>
+            <td>Hanya 14% (86% mengendap di dompet Binance)</td>
+            <td>Mayoritas di bursa Bitget</td>
+          </tr>
+          <tr>
+            <td><strong>Volume Kumulatif</strong></td>
+            <td class="col-xstocks">🏆 $47 Miliar+ (Pemimpin volume CoinGecko)</td>
+            <td>$27 Miliar (10 bulan)</td>
+            <td>$59M/hari DEX (Nov 2026)</td>
+            <td>732+ rTokens listing</td>
+          </tr>
+          <tr>
+            <td><strong>Aksi Korporasi &amp; Dividen</strong></td>
+            <td class="col-xstocks">Auto-reinvestasi otomatis (multiplier)</td>
+            <td>Auto-reinvestasi</td>
+            <td>Auto-reinvestasi</td>
+            <td>Tunai USDT (dipotong pajak AS 30%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE XPOINTS CALCULATOR -->
+  <section id="xpoints-calc" class="container">
+    <div class="section-head">
+      <div class="sticker-tag">🎮 Kalkulator Strategi xPoints</div>
+      <h2>Simulasi Boost +20% xPoints Kamu!</h2>
+      <p>Uji kombinasi strategi DeFi kamu dan lihat bagaimana bonus referral <strong>+20%</strong> mempercepat kenaikan level peran Discord xStocks.</p>
+    </div>
+
+    <div class="xpoints-box">
+      <div>
+        <div class="slider-group">
+          <label>
+            <span>💰 Simulasi Modal xStocks On-Chain</span>
+            <span id="capitalDisplay" style="color: var(--xstocks-mint-dark);">$2,500</span>
+          </label>
+          <input type="range" id="capitalSlider" min="100" max="25000" step="100" value="2500" oninput="updateSim()" />
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <span>📅 Durasi Aktif (Hari)</span>
+            <span id="daysDisplay" style="color: var(--xstocks-mint-dark);">30 Hari</span>
+          </label>
+          <input type="range" id="daysSlider" min="7" max="90" step="1" value="30" oninput="updateSim()" />
+        </div>
+
+        <label style="font-weight:800; display:block; margin-bottom:8px;">⚡ Pilih Strategi Aktivitas DeFi:</label>
+        <div class="tier-selector">
+          <button class="tier-opt" data-mult="1" onclick="selectTier(1, this)">🪙 Hold Saja<br/><small>Bobot Dasar</small></button>
+          <button class="tier-opt" data-mult="2" onclick="selectTier(2, this)">🏦 Lending (Kamino)<br/><small>Bobot Menengah</small></button>
+          <button class="tier-opt active" data-mult="3.5" onclick="selectTier(3.5, this)">💧 Liquidity Pool<br/><small>Bobot Tertinggi!</small></button>
+        </div>
+
+        <label style="font-weight:800; display:block; margin-bottom:8px;">🎁 Pengali Bonus Aktif:</label>
+        <div class="boost-checks">
+          <div class="boost-chip locked">✅ Referral Link (+20% Terkunci)</div>
+          <button class="boost-chip" id="btnTgQuest" onclick="toggleQuest('tg')">📱 Telegram Quest (+10%)</button>
+          <button class="boost-chip" id="btnSolflare" onclick="toggleQuest('solflare')">🔥 Solflare Tier Boost</button>
+        </div>
+      </div>
+
+      <div class="sim-result-card">
+        <div style="font-size:0.85rem; color:#a7f3d0; font-weight:700;">ESTIMASI SKOR ILUSTRATIF xPOINTS</div>
+        <div class="sim-points" id="simScore">315,000 pts</div>
+        <div class="role-badge" id="simRoleBadge">🎖️ Estimasi Role Discord: VP (100K+)</div>
+        <div class="progress-rail">
+          <div class="progress-fill" id="simProgress"></div>
+        </div>
+        <p style="font-size:0.84rem; color:#d1d5db; margin-bottom:14px;">
+          Tambahan <strong>+20% Referral Boost</strong> dari tautan <code>ref=EFKY0F0O</code> memberi ekstra sekitar <strong id="bonusOnlyPts" style="color:var(--xstocks-mint);">+52,500 pts</strong> dibanding daftar tanpa referral!
+        </p>
+        <p style="font-size:0.75rem; color:#9ca3af;">
+          *Angka kalkulator adalah simulasi edukatif untuk menggambarkan perbedaan bobot tier (Hold &lt; Lending &lt; LP) &amp; multiplier. Bobot poin aktual ditentukan harian oleh sistem xStocks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION (XPOINTS CAMPAIGN) -->
+  <section class="container">
+    <div class="final-cta-card">
+      <div class="sticker-tag" style="background:#fff; transform: rotate(1deg);">🎁 Kesempatan Early Adopter • Bonus Permanen 20%</div>
+      <h2 style="font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 12px;">
+        Jangan Biarkan Saham &amp; Modal DeFi Kamu Diam! Ikutan <span style="text-decoration: underline wavy #14b885;">xPoints Campaign</span> Sekarang!
+      </h2>
+      <p style="max-width: 720px; margin: 0 auto; font-weight: 600; color: var(--ink-soft);">
+        Program loyalitas <em>on-chain</em> xPoints lagi aktif di Solana, Ethereum, Ink, BSC, X Layer, dan TON! Hubungkan dompet lewat link khusus di bawah untuk langsung mengunci <strong>+20% Bonus Poin</strong> setiap hari (ingat: menyimpan xStocks di bursa terpusat Kraken tidak otomatis menghitung xPoints!).
+      </p>
+
+      <div class="steps-3">
+        <div class="step-mini">
+          <div class="step-num">1</div>
+          <h4 style="font-family:Fredoka; margin-bottom:4px;">Klaim Link Bonus 20%</h4>
+          <p style="font-size:0.86rem; color:var(--ink-soft);">Buka portal resmi via tautan referral di bawah dan koneksikan dompet non-kustodial (Phantom, Solflare, MetaMask, Rabby).</p>
+        </div>
+        <div class="step-mini">
+          <div class="step-num">2</div>
+          <h4 style="font-family:Fredoka; margin-bottom:4px;">Aktif dalam 7 Hari!</h4>
+          <p style="font-size:0.86rem; color:var(--ink-soft);">Lakukan transaksi atau pegang xStocks (<code>NVDAx</code>, <code>SPYx</code>, <code>QQQx</code>) sebelum 7 hari agar akunmu tidak dibersihkan sistem anti-bot.</p>
+        </div>
+        <div class="step-mini">
+          <div class="step-num">3</div>
+          <h4 style="font-family:Fredoka; margin-bottom:4px;">Naikkan Tier DeFi &amp; Role</h4>
+          <p style="font-size:0.86rem; color:var(--ink-soft);">Salurkan aset ke LP (Raydium, Orca, Fluxion) atau Lending (Kamino, Jupiter Lend), plus selesaikan Quest Telegram (+10%) &amp; peran Discord!</p>
+        </div>
+      </div>
+
+      <div class="ref-link-box">
+        <span style="font-weight:800; font-size:0.85rem;">🔗 Link Referral (+20% Bonus):</span>
+        <span class="ref-code" id="refUrlText">https://defi.xstocks.fi/points?ref=EFKY0F0O</span>
+        <button class="btn-pop btn-yellow" style="padding:6px 14px; font-size:0.82rem;" onclick="copyRefLink()">📋 Salin Link</button>
+      </div>
+
+      <div>
+        <a href="https://defi.xstocks.fi/points?ref=EFKY0F0O" target="_blank" rel="noopener noreferrer" class="btn-pop cta-giant" onclick="burstConfetti(event)">
+          ✨ Klaim Bonus 20% &amp; Mulai Panen xPoints Sekarang! →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="container">
+    <div class="section-head">
+      <div class="sticker-tag">❓ Pertanyaan Umum</div>
+      <h2>Yang Wajib Kamu Tahu Sebelum Mulai</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>1. Apakah memegang xStocks sama dengan memiliki saham di perusahaan aslinya?</span>
+          <span>➕</span>
+        </button>
+        <div class="faq-a">
+          xStocks adalah sertifikat pelacak aset (<em>Ledger-Based Securities</em> di bawah hukum Swiss) yang didukung 1:1 oleh saham asli di kustodian teregulasi dan memberi eksposur harga penuh serta auto-reinvestasi dividen. Namun, pemegang token tidak memperoleh hak suara (voting) di rapat pemegang saham maupun kepemilikan langsung atas perusahaan penerbit.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>2. Apakah xPoints pasti jadi airdrop token?</span>
+          <span>➕</span>
+        </button>
+        <div class="faq-a">
+          Penting untuk transparan: merujuk Syarat &amp; Ketentuan xPoints (5 Mei 2026), xPoints secara resmi bukan merupakan produk investasi atau token, tidak memiliki nilai tunai, dan hingga Desember 2026 belum ada pengumuman resmi mengenai tanggal TGE maupun konversi airdrop. Berpartisipasilah dengan bijak dan anggap sebagai bonus insentif loyalitas atas aktivitas DeFi kamu.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>3. Siapa saja yang tidak memenuhi syarat ikut?</span>
+          <span>➕</span>
+        </button>
+        <div class="faq-a">
+          Warga negara atau penduduk Amerika Serikat, Inggris (kecuali pengecualian terbatas di level penerbit), Kanada, Australia, serta negara yang masuk daftar sanksi tidak diperbolehkan mengakses penawaran xStocks maupun program xPoints. Pastikan dompetmu juga tidak kosong aktivitas melebihi 7 hari setelah pendaftaran.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="margin-bottom: 14px;">
+        <a href="#top" class="logo-badge" aria-label="xStocks by Payward Footer">
+          <svg width="150" height="32" viewBox="0 0 280 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 6H23L31 16L39 6H56V19L45 30L56 41V54H39L31 44L23 54H6V41L17 30L6 19V6Z" fill="#3EF0B8"/>
+            <text x="72" y="34" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.03em">xStocks</text>
+            <text x="150" y="52" fill="#D1D5DB" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.16em">by PAYWARD</text>
+          </svg>
+        </a>
+      </div>
+      <p style="max-width: 820px; margin: 0 auto 10px; line-height: 1.6;">
+        <strong>Pengungkapan Risiko &amp; Kepatuhan:</strong> Halaman ini bersifat informasi &amp; edukasi pemasaran ekosistem, bukan merupakan nasihat keuangan, investasi, atau hukum. Saham tertokenisasi membawa risiko fluktuasi harga saham dasar, risiko pihak lawan kustodian, pelebaran <em>spread</em> saat bursa tradisional tutup (<em>after-hours</em>/akhir pekan), risiko kontrak pintar, serta kendali administratif penerbit pada kontrak token. Selalu lakukan riset mandiri (DYOR) dan patuhi regulasi yurisdiksi Anda.
+      </p>
+      <p style="color:#6ee7b7; font-weight:700; margin-bottom: 14px;">Portal xPoints (+20% Bonus Referral): https://defi.xstocks.fi/points?ref=EFKY0F0O</p>
+      <div style="border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 14px; font-size: 0.85rem; color: #f3f4f6;">
+        <p style="margin-bottom: 4px;"><strong>Author:</strong> Fahmi</p>
+        <p><strong>Copyright:</strong> © 2026 Fahmi. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mascotLines = [
+      '💬 “Wall Street lagi tidur? xStocks tetap jalan 24/7 di Solana & EVM! Klik aku buat fakta seru!”',
+      '⚡ “81% pasokan xStocks aktif dipakai di DeFi, bukan nganggur di dompet bursa lho!”',
+      '🛡️ “Bukan sintetis kosong! xStocks didukung 1:1 di Alpaca & InCore Bank dengan status Secured Creditor!”',
+      '🎁 “Psst! Pakai link ref=EFKY0F0O biar poin xPoints kamu langsung dapet +20% booster!”'
+    ];
+    let lineIdx = 0;
+    function cycleMascotLine() {
+      lineIdx = (lineIdx + 1) % mascotLines.length;
+      document.getElementById('mascotSpeech').textContent = mascotLines[lineIdx];
+    }
+
+    function setMarketMode(mode) {
+      const btnX = document.getElementById('btnModeXstocks');
+      const btnT = document.getElementById('btnModeTradfi');
+      const txt = document.getElementById('modeStatusText');
+      if (mode === 'xstocks') {
+        btnX.classList.add('active');
+        btnT.classList.remove('active');
+        txt.innerHTML = '✅ <strong>Aktif Terus!</strong> 69% volume DEX saham tertokenisasi terjadi di luar jam bursa AS &amp; 20% saat akhir pekan. Bisa swap di Jupiter/Raydium atau jadi agunan Kamino kapan saja!';
+      } else {
+        btnT.classList.add('active');
+        btnX.classList.remove('active');
+        txt.innerHTML = '😴 <strong>Jam Terbatas!</strong> Hanya buka Senin–Jumat 09:30–16:00 ET, penyelesaian T+1, tidak bisa dipakai sebagai kolateral DeFi, dan tidak menghasilkan xPoints.';
+      }
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function filterAssets(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.asset-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    let selectedMult = 3.5;
+    let tgActive = false;
+    let solflareActive = false;
+
+    function selectTier(mult, btn) {
+      selectedMult = mult;
+      document.querySelectorAll('.tier-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateSim();
+    }
+
+    function toggleQuest(which) {
+      if (which === 'tg') {
+        tgActive = !tgActive;
+        document.getElementById('btnTgQuest').style.background = tgActive ? '#FFF3B8' : '#fff';
+      } else {
+        solflareActive = !solflareActive;
+        document.getElementById('btnSolflare').style.background = solflareActive ? '#FFD6E8' : '#fff';
+      }
+      updateSim();
+    }
+
+    function updateSim() {
+      const cap = parseInt(document.getElementById('capitalSlider').value, 10);
+      const days = parseInt(document.getElementById('daysSlider').value, 10);
+      document.getElementById('capitalDisplay').textContent = '$' + cap.toLocaleString('en-US');
+      document.getElementById('daysDisplay').textContent = days + ' Hari';
+
+      const basePts = Math.round((cap / 10) * days * selectedMult * 0.12);
+      const extraMult = (tgActive ? 0.10 : 0) + (solflareActive ? (cap >= 10000 ? 0.20 : cap >= 5000 ? 0.15 : cap >= 1000 ? 0.10 : 0.05) : 0);
+      const refBonusPts = Math.round(basePts * 0.20);
+      const totalPts = Math.round(basePts * (1 + 0.20 + extraMult));
+
+      document.getElementById('simScore').textContent = totalPts.toLocaleString('en-US') + ' pts';
+      document.getElementById('bonusOnlyPts').textContent = '+' + refBonusPts.toLocaleString('en-US') + ' pts';
+
+      let roleText = '🌱 Starter (<10K pts)';
+      if (totalPts >= 1000000) roleText = '👑 Estimasi Role Discord: MD (1,000,000+)';
+      else if (totalPts >= 500000) roleText = '💎 Estimasi Role Discord: Director (500,000+)';
+      else if (totalPts >= 100000) roleText = '🎖️ Estimasi Role Discord: VP (100,000+)';
+      else if (totalPts >= 50000) roleText = '⭐ Estimasi Role Discord: Associate (50,000+)';
+      else if (totalPts >= 10000) roleText = '📘 Estimasi Role Discord: Analyst (10,000+)';
+
+      document.getElementById('simRoleBadge').textContent = roleText;
+      const pct = Math.min(100, Math.max(6, Math.round((totalPts / 1000000) * 100)));
+      document.getElementById('simProgress').style.width = pct + '%';
+    }
+    updateSim();
+
+    function copyRefLink() {
+      const url = 'https://defi.xstocks.fi/points?ref=EFKY0F0O';
+      navigator.clipboard.writeText(url).then(() => {
+        alert('✅ Link referral xPoints (+20% Bonus) berhasil disalin:\n' + url);
+      });
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    const sparkleIcons = ['✦', '✨', '💚', '🌸', '⚡'];
+    document.addEventListener('click', function (e) {
+      if (['INPUT', 'BUTTON', 'A'].includes(e.target.tagName)) return;
+      const el = document.createElement('span');
+      el.className = 'click-sparkle';
+      el.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+      el.style.left = e.clientX + 'px';
+      el.style.top = e.clientY + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    });
+
+    function burstConfetti(e) {
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'click-sparkle';
+        el.textContent = sparkleIcons[i % sparkleIcons.length];
+        el.style.left = (e.clientX + (Math.random() * 140 - 70)) + 'px';
+        el.style.top = (e.clientY + (Math.random() * 80 - 40)) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+    }
+  </script>
+</body>
+</html>
